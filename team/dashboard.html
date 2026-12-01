@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai team</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.ico">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<meta name="theme-color" content="#111814">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0e1410; --panel:#151e18; --panel2:#1d2920; --line:#344337; --text:#f0f5ef; --muted:#b3c2b7;
+  --claude:#efaa80; --codex:#70d5a7; --gemini:#adaaff; --auto:#e8c675; --bad:#ffa7aa;
+  --go:#c8f37d; --on-go:#182015; --radius:18px;
+}
+@media (prefers-color-scheme: light){
+  :root{color-scheme:light; --bg:#f4f8f3; --panel:#fff; --panel2:#ecf3ed; --line:#cdd9ce; --text:#1b2920; --muted:#536358; --go:#30601e; --on-go:#fff; --auto:#7a5208; --bad:#a7363f;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;margin:0;font-weight:700}
+h1 small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+h2{font-size:16px;margin:0 0 12px}
+.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.flow i{font-style:normal;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text)}
+.accts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.acct{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:relative;overflow:hidden}
+.acct::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.acct.off{opacity:.55}
+.acct .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acct b{font-size:16px}
+.acct .role{color:var(--muted);font-size:13px;margin:2px 0 10px;min-height:20px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.stats span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.stats strong{color:var(--text);font-weight:600}
+.stats .bad{border-color:var(--bad);color:var(--bad)} .stats .bad strong{color:var(--bad)}
+.add{border-style:dashed;display:flex;flex-direction:column;gap:8px}
+.main{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+textarea,input,select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+textarea::placeholder,input::placeholder{color:var(--muted)}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+label.chk{display:flex;gap:8px;align-items:center;flex:0 0 auto;min-width:0;color:var(--text);font-size:14px;padding:0 6px}
+label.chk input{width:18px;height:18px;accent-color:var(--go)}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+button.go{background:var(--go);color:var(--on-go);border:0;border-radius:12px;padding:11px 26px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
+button.go:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;flex:0 0 auto}
+button.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 10px;font:inherit;font-size:12px;cursor:pointer}
+.shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.shots img{height:120px;border-radius:8px;border:1px solid var(--line)}
+.jobs{display:flex;flex-direction:column;gap:10px;max-height:64vh;overflow:auto}
+.job{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);border-inline-start:4px solid var(--c)}
+.job .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.job .t{margin:4px 0;font-weight:500}
+.job .q{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 4px 12px;padding:8px 10px;margin:6px 0 0;unicode-bidi:plaintext;white-space:pre-wrap;word-break:break-word}
+.job .a{margin:8px 0 0;border-inline-start:2px solid var(--c);padding-inline-start:10px}
+.job .route{font-size:12px;color:var(--muted)}
+.job .acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.job.fresh{box-shadow:0 0 0 2px var(--c)}
+.think{color:var(--muted);font-size:14px;margin-top:8px}
+.think i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-inline-end:4px;animation:blink 1.2s infinite}
+.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.tl{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:62vh;overflow:auto;padding-inline-end:2px}
+.ev{font-size:13.5px;line-height:1.6;unicode-bidi:plaintext;word-break:break-word}
+.ev.step{color:var(--auto);font-weight:600;font-size:13px}
+.ev.say{background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--c);border-radius:10px;padding:7px 10px;white-space:pre-wrap}
+.ev.say b.who{display:block;font-size:12px;color:var(--c);margin-bottom:2px}
+.md{white-space:normal}
+.md>div,.md .li,.md .h{unicode-bidi:plaintext;text-align:start}
+.md .h{font-weight:700;margin-top:6px}
+.md .li{padding-inline-start:6px}
+.md .gap{height:6px}
+.md code{font:12px ui-monospace,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 4px;unicode-bidi:isolate}
+.md table{border-collapse:collapse;margin:6px 0;font-size:12.5px;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:3px 8px;text-align:start;vertical-align:top;word-break:normal;overflow-wrap:normal;min-width:6em}
+.md th{background:var(--panel2)}
+.ev.think{color:var(--muted);font-style:italic;font-size:12.5px;white-space:pre-wrap}
+.ev.tool{font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--text);background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:4px 8px;direction:ltr;text-align:left;white-space:pre-wrap}
+.ev.tool .who{color:var(--c);font-weight:700}
+.ev.out{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);direction:ltr;text-align:left;white-space:pre-wrap;max-height:4.6em;overflow:hidden;cursor:pointer;padding-inline-start:14px}
+.ev.out.big{max-height:none}
+.ev.sys{color:var(--muted);font-size:12px}
+/* control room: one pane per agent, 1-3 side by side */
+.hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--text);color:var(--bg);font-weight:600}
+body.v-room .accts, body.v-room .side{display:none}
+body.v-room .main{grid-template-columns:1fr}
+#room{margin-bottom:16px}
+.roombar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ticker{font-size:13.5px;color:var(--auto);unicode-bidi:plaintext;flex:1;min-width:200px;font-weight:600}
+.ticker:empty::before{content:"المنسّق: مفيش شغل دلوقتي";color:var(--muted);font-weight:400}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:inherit;font-size:13.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.pick button i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));opacity:.35}
+.pick button.on{color:var(--text);border-color:var(--c,var(--text))}
+.pick button.on i{opacity:1}
+.panes{display:grid;gap:12px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.pane{--term:#0a0d12;background:var(--term);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--radius);display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:440px;overflow:hidden}
+@media (prefers-color-scheme: light){.pane{--term:#fbfcfd}}
+.pane.live{box-shadow:0 0 0 1px var(--c),0 8px 30px -12px var(--c)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ph .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:0 0 auto}
+.pane.live .dot{background:var(--c);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--c)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ph .nm{display:flex;flex-direction:column;min-width:0;flex:1}
+.ph .nm b{font-size:15px}
+.ph .nm span{color:var(--muted);font-size:11.5px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .st{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--panel2);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pane.live .st{background:var(--c);color:#111;font-weight:600}
+.pane .jt{padding:6px 12px;font-size:12.5px;color:var(--muted);border-bottom:1px dashed var(--line);unicode-bidi:plaintext;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--panel)}
+.feed{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.feed .sep{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px;margin:6px 0 2px;unicode-bidi:plaintext}
+.feed .sep::before,.feed .sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.feed .sep span{max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:start}
+.ln .tm{color:var(--muted);font:11px/1.9 ui-monospace,Consolas,monospace;direction:ltr;opacity:.75}
+.idle{margin:auto;color:var(--muted);text-align:center;font-size:14px;padding:20px}
+@media (max-width:760px){
+  .panes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100% - 28px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .panes[style*="--n:1"]{grid-auto-columns:100%}
+  .pane{scroll-snap-align:center;height:72vh;min-height:380px}
+  .ln{grid-template-columns:44px 1fr}
+}
+.final{margin-top:8px}
+.final h4{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.q.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.preview{margin-top:8px;color:var(--muted);font-size:13.5px;unicode-bidi:plaintext;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.acts .think{margin:0;font-size:13px}
+.final-b{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-height:60vh;overflow:auto;font-size:14px;line-height:1.75}
+.chip{flex:0 0 auto;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--line);color:var(--text);white-space:nowrap}
+.chip.running{background:var(--auto);color:#111}
+.chip.failed,.chip.stopped,.chip.limit{background:var(--bad);color:#fff}
+.chip.done,.chip.ready{background:var(--codex);color:#fff}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.6 "IBM Plex Sans Arabic",ui-monospace,monospace;margin:8px 0 0;max-height:420px;overflow:auto;unicode-bidi:plaintext}
+.debates a{display:block;color:var(--text);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;unicode-bidi:plaintext;cursor:pointer;overflow-wrap:anywhere}
+.debates a small{display:block;color:var(--muted);font-size:12px}
+html,body{overflow-x:hidden}
+/* grid/flex children default to min-width:auto, so one wide table or command line
+   would stretch the whole column past the screen; let them shrink and scroll inside. */
+.main>*,.side>*,.card,.job,.a,.tl,.ev,.final,.md,.pane,.feed{min-width:0}
+.ev.tool,.ev.out,.md code{overflow-wrap:anywhere}
+.dlghd{display:flex;align-items:center;gap:10px;margin:0 0 10px;position:sticky;top:0;background:var(--panel);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.dlghd b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#dlgB{font-size:14.5px;line-height:1.75}
+.bnav{display:none}
+@media (max-width:760px){
+  .wrap{padding:12px 12px 96px}
+  header{margin-bottom:12px} h1{font-size:19px}
+  h1 small,.flow,.seg{display:none}
+  /* one screen per tab */
+  .accts,#newcard,#convo,#debcard,#room{display:none}
+  body[data-tab=new] #newcard,body[data-tab=chat] #convo,body[data-tab=chat] #debcard{display:block}
+  body[data-tab=room] #room{display:block}
+  body[data-tab=accts] .accts{display:grid}
+  body.v-room .side{display:flex}
+  .main{gap:12px} .side{gap:12px}
+  .jobs{max-height:none;overflow:visible}
+  .tl,.final-b{max-height:none;overflow:visible}
+  .card{padding:14px}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px #0008}
+  .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:6px 0;border-radius:12px;position:relative;cursor:pointer}
+  .bnav button.on{color:var(--text);background:var(--panel2);font-weight:600}
+  .bnav svg{width:22px;height:22px}
+  .bnav .badge{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);min-width:16px;height:16px;line-height:16px;text-align:center;background:var(--auto);color:#111;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 4px}
+  html dialog#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0 16px 24px}
+}
+.debates a:last-child{border-bottom:0}
+dialog{position:fixed;inset:0;margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);width:min(900px,94vw);max-height:88vh;overflow:auto;padding:0 18px 18px}
+dialog .dlghd{padding-top:14px}
+dialog::backdrop{background:#0009}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}
+  .wrap{display:flex;flex-direction:column} .main{order:1} .accts{order:2;margin:16px 0 0}}
+.requests-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.requests-head h2{margin:0}.requests-head select{width:auto;min-height:44px;font-size:13px}
+.composer{border:1px solid var(--line);background:var(--panel2);border-radius:18px;padding:10px;margin-top:12px}
+.composer textarea{background:transparent;border:0;min-height:112px;display:block}
+.composer .attach-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 4px 4px}
+.attach-actions button{min-height:44px;padding-inline:10px}
+.apk-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;color:var(--go);font-weight:600;text-decoration:none}
+.options{margin:12px 0 0;color:var(--muted);font-size:14px}
+.options summary{display:list-item;cursor:pointer;padding:9px 0;color:var(--text)}
+.options label:not(.chk){display:block;margin-top:12px}
+.q.clamp{overflow-wrap:anywhere}
+.job.highlight{outline:2px solid var(--go);outline-offset:-2px}
+button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+@media (max-width:760px){
+  .wrap{padding:12px 12px 78px}.bnav{padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+  .bnav button{min-height:48px}.bnav button.on{background:var(--panel2);color:var(--go)}
+  .bnav svg{width:19px;height:19px}body.keyboard-open .bnav{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 7px}.tab{white-space:nowrap}
+  #check{min-height:44px}#newcard{padding:12px}.requests-head{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 dir="ltr">Ai team</h1>
+    </div>
+    <div class="hdr-actions">
+      <a class="apk-link" id="apk" href="/app/Ai-team.apk" download hidden>تنزيل أندرويد</a>
+      <button class="ghost" id="enablePush" aria-label="تفعيل إشعارات المهام" hidden>الإشعارات</button>
+      <span id="pushMessage" role="status"></span>
+      <div class="seg" id="viewSeg"><button data-v="chat">المحادثة</button><button data-v="room">غرفة التحكم</button></div>
+      <button class="ghost" id="find">ابحث عن الحسابات</button>
+      <button class="ghost" id="phone">ربط الموبايل</button>
+      <button class="ghost" id="check">اختبار الاتصال</button>
+    </div>
+  </header>
+
+  <section id="room" hidden>
+    <div class="roombar"><div class="ticker" id="ticker"></div><div class="pick" id="pick"></div></div>
+    <div class="panes" id="panes"></div>
+  </section>
+
+  <div class="accts" id="accts"></div>
+
+  <div class="main">
+    <section class="card" id="newcard">
+      <h2>مهمة جديدة</h2>
+      <div class="tabs" id="tabs"></div>
+      <div id="form"></div>
+      <div class="row" id="normalAction"><button class="go" id="go">تشغيل</button><span class="hint" id="msg"></span></div>
+    </section>
+    <div class="side">
+      <section class="card" id="convo">
+        <div class="requests-head"><h2>آخر الطلبات</h2>
+          <select id="requestStatus" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="running">قيد التنفيذ</option><option value="done">اكتمل</option><option value="failed">تعذّر التنفيذ</option><option value="stopped">متوقف</option><option value="stale">مفيش تحديث</option></select>
+        </div>
+        <div class="jobs" id="jobs"></div>
+      </section>
+      <section class="card" id="debcard"><h2>النقاشات المحفوظة</h2><div class="debates" id="debates"></div></section>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg"><div class="dlghd"><b id="dlgT" dir="auto"></b><button class="ghost" id="dlgX">إغلاق</button></div><div id="dlgB" class="md" dir="auto"></div></dialog>
+
+<!-- Phone: one screen at a time, switched from this bar (hidden on wide screens). -->
+<nav class="bnav" id="bnav">
+  <button data-t="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>طلب جديد</button>
+  <button data-t="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>الطلبات<span class="badge" id="bChat" hidden></span></button>
+  <button data-t="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>غرفة التحكم<span class="badge" id="bRoom" hidden></span></button>
+  <button data-t="accts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>الحسابات</button>
+</nav>
+
+<script>
+let AG = {};
+fetch("/app/Ai-team.apk",{method:"HEAD"}).then(r => { document.getElementById("apk").hidden = !r.ok; }).catch(() => {});
+async function loadAgents(){
+  const r = await (await fetch("/api/agents")).json();
+  AG = Object.fromEntries(r.agents.map(a => [a.id, {name:a.name, role:a.role, c:a.color, ready:a.ready, vision:a.vision, write:a.write}]));
+  if (!Object.values(AG).some(a => a.ready)) return;
+  // Agents that are not on this computer stay out of the lists.
+  AG = Object.fromEntries(Object.entries(AG).filter(([, a]) => a.ready));
+}
+const KIND = {
+  do:{label:"تلقائي", ph:"اكتب المهمة، والمنسّق يقسّمها ويوزّعها على الوكلاء ويراجع ويجمع النتيجة…"},
+  delegate:{label:"تفويض ومراجعة", ph:"وكيل ينفّذ، ووكيل تاني يراجع، والأول يصلّح…"},
+  ask:{label:"اختار وكيل", ph:"اكتب المهمة أو السؤال…"},
+  debate:{label:"نقاش", ph:"الموضوع اللي عايز وكيلين يتناقشوا فيه…"},
+  review:{label:"مراجعة الكود", ph:""},
+  visual:{label:"فحص بصري", ph:"تفحص إيه في الشاشة؟ (مثلاً: النص مقطوع؟ الاتجاه صح؟)"},
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let kind = KIND[lsGet("kind")] ? lsGet("kind") : "do", images = [];
+let attachments = [];
+let submitting = false;
+const opened = {}, steps = {}, seen = {}, fresh = {};
+let jobsCache = [], anyRunning = false;
+const fullCache = {};
+const route = new URLSearchParams(location.search);
+const focusedJob = route.get("job") || "";
+let focusedScrolled = false;
+$("requestStatus").onchange = () => drawJobs();
+
+function drawTabs(){
+  $("tabs").innerHTML = Object.entries(KIND).map(([k,v]) => `<button class="tab ${k===kind?'on':''}" data-k="${k}">${v.label}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {kind=b.dataset.k; lsSet("kind",kind); drawTabs(); drawForm();});
+}
+const agentSel = (id, def, extra="") => `<select id="${id}">${extra}${Object.keys(AG).map(a=>`<option value="${a}" ${a===def?'selected':''}>${AG[a].name}</option>`).join("")}</select>`;
+const writeChk = `<label class="chk"><input type="checkbox" id="write"> يعدّل في الملفات</label>`;
+function drawForm(){
+  const k = KIND[kind];
+  const attachable = ["do", "ask", "delegate", "visual"].includes(kind);
+  const attachActions = attachable ? `<div class="attach-actions">
+    <button type="button" class="ghost" data-pick="photos">صور</button>
+    <button type="button" class="ghost" data-pick="camera">كاميرا</button>
+    ${kind === "visual" ? "" : '<button type="button" class="ghost" data-pick="picker">ملفات</button>'}
+    <input hidden type="file" id="photos" multiple accept="image/*">
+    <input hidden type="file" id="camera" accept="image/*" capture="environment">
+    <input hidden type="file" id="picker" multiple>
+  </div><div id="attached"></div>` : "";
+  const composer = k.ph ? `<div class="composer"><textarea id="prompt" dir="auto" aria-label="نص الطلب" placeholder="${k.ph}"></textarea>${attachActions}</div>` : "";
+  let h = "";
+  if (kind==="do") h += `<div class="row"><select id="level"><option value="auto">صعوبة: تلقائي</option><option value="easy">سهلة</option><option value="medium">متوسطة</option><option value="hard">صعبة</option><option value="extreme">معقّدة جدًا</option></select>
+      <select id="notby"><option value="">أي وكيل</option>${Object.keys(AG).map(a=>`<option value="${a}">ماعدا ${AG[a].name}</option>`).join("")}</select>${writeChk}</div>`;
+  if (kind==="ask") h += `<div class="row">${agentSel("agent","")}${writeChk}</div>
+      <div class="hint">من غير «يعدّل»: يقرأ ويجاوب بس.</div>`;
+  if (kind==="delegate") h += `<div class="row">${agentSel("agent","")}${agentSel("reviewer","",'<option value="">المراجع: تلقائي</option>')}${writeChk}</div>
+      <div class="hint">اللي نفّذ مايراجعش شغله.</div>`;
+  if (kind==="debate") h += `<div class="row">${agentSel("first","",'<option value="">يقترح: تلقائي</option>')}${agentSel("second","",'<option value="">ينقد: تلقائي</option>')}</div><div class="row">
+      <select id="rounds"><option>2</option><option selected>3</option><option>4</option></select>${agentSel("judge","",'<option value="">بدون حَكَم</option>')}</div>
+      <div class="hint">بيقف أول ما الناقد يوافق. النص كله بيتحفظ.</div>`;
+  if (kind==="review") h += `<div class="row">${agentSel("agent","",'<option value="">المراجع: تلقائي</option>')}<input id="commit" placeholder="commit (فاضي = التعديلات الحالية)"></div>
+      <div class="hint">القاعدة: اللي كتب الكود ميراجعوش.</div>`;
+  if (kind==="visual" || kind==="do") h += `<div class="row"><button class="ghost" id="shot">لقطة من الموبايل/المحاكي</button><input id="imgpath" placeholder="أو مسار صورة على اللاب"></div><div class="shots" id="shots"></div>`;
+  h += '<label>مجلد داخل مساحة العمل (اختياري)<input id="workspace" dir="ltr" placeholder="project"></label>';
+  $("form").innerHTML = composer + (h ? `<details class="options" ${["ask", "delegate", "debate", "review"].includes(kind) ? "open" : ""}><summary>إعدادات الطلب</summary>${h}</details>` : "");
+  if ($("picker")){
+    $("form").querySelectorAll("[data-pick]").forEach(button => button.onclick = () => $(button.dataset.pick).click());
+    const addFiles = e => {
+      const files = Array.from(e.target.files);
+      e.target.value = "";
+      const all = attachments.map(a=>a.file).concat(files);
+      if (all.length > 24 || all.some(f=>f.size > 50*1024**2) || all.reduce((n,f)=>n+f.size,0) > 100*1024**2){
+        $("msg").textContent="الحد ٢٤ ملفًا، و٥٠ ميجابايت للملف، و١٠٠ ميجابايت للمهمة."; return;
+      }
+      for(const file of files) attachments.push({file, url:file.type.startsWith("image/") ? URL.createObjectURL(file) : null});
+      drawAttachments();
+    };
+    for (const source of ["photos", "camera", "picker"]) $(source).onchange = addFiles;
+    drawAttachments();
+  }
+  if ($("shot")){ $("shot").onclick = grabShot; drawShots(); }
+}
+function drawAttachments(){
+  const list = $("attached");
+  if (!list) return;
+  list.replaceChildren();
+  for (const a of attachments){
+    const row = document.createElement("div");
+    row.className = "row";
+    if(a.url){
+      const img = document.createElement("img");
+      img.src = a.url; img.alt = ""; img.width = img.height = 48; img.style.objectFit="contain"; row.append(img);
+    }
+    const name = document.createElement("span");
+    name.textContent = a.file.name; name.style.overflowWrap="anywhere"; row.append(name);
+    const remove = document.createElement("button");
+    remove.type="button"; remove.className="ghost"; remove.textContent="إزالة"; remove.setAttribute("aria-label","إزالة "+a.file.name);
+    remove.onclick=()=>{if(submitting)return; attachments=attachments.filter(item=>item!==a); if(a.url)URL.revokeObjectURL(a.url); drawAttachments();};
+    row.append(remove); list.append(row);
+  }
+}
+function drawShots(){ const el=$("shots"); if(el) el.innerHTML = images.map(p => `<img src="/api/shot?name=${encodeURIComponent(p.name)}" title="${esc(p.path)}">`).join(""); }
+async function post(url, body){
+  const r = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  return r.json().catch(()=>({error:"خطأ "+r.status}));
+}
+async function grabShot(){
+  $("msg").textContent = "باخد لقطة…";
+  const r = await post("/api/screenshot", {});
+  if (r.error){ $("msg").textContent = r.error; return; }
+  images.push(r); drawShots(); $("msg").textContent = "اتاخدت.";
+}
+async function run(req){
+  $("go").disabled = true;
+  const r = await post("/api/run", req);
+  $("go").disabled = false;
+  $("msg").textContent = r.error ? r.error : "اشتغلت. الرد هيظهر في «المحادثة».";
+  await refresh();
+  if (!r.error){ if (isPhone()) setTab("chat"); else $("convo").scrollIntoView({behavior:"smooth", block:"start"}); }
+  return !r.error;
+}
+$("go").onclick = async () => {
+  if(submitting)return;
+  const v = id => $(id) ? ($(id).type==="checkbox" ? $(id).checked : $(id).value) : undefined;
+  const req = {kind, prompt:v("prompt"), agent:v("agent"), write:v("write"), first:v("first"), rounds:v("rounds"),
+               judge:v("judge"), commit:v("commit"), level:v("level"), notby:v("notby"), reviewer:v("reviewer"), second:v("second")};
+  const extra = v("imgpath"); req.images = [...images.map(i=>i.path), ...(extra?[extra]:[])];
+  if (KIND[kind].ph && kind!=="visual" && !req.prompt?.trim()){ $("msg").textContent="اكتب المهمة الأول."; return; }
+  req.workspace=v("workspace");
+  const selected = $("picker") ? attachments.filter(a => kind !== "visual" || a.file.type.startsWith("image/")) : [];
+  submitting=true; $("go").disabled=true;
+  try {
+    req.uploads=[];
+    for(const a of selected){
+      $("msg").textContent="جارٍ رفع "+a.file.name;
+      if(!a.id){
+        const r=await fetch("/api/upload",{method:"POST", headers:{"X-Upload-Name":encodeURIComponent(a.file.name)}, body:a.file});
+        const data=await r.json();
+        if(!r.ok || !data.id) throw Error(data.error || "تعذّر رفع الملف.");
+        a.id=data.id;
+      }
+      req.uploads.push(a.id);
+    }
+    if(await run(req)){
+      if ($("prompt")) $("prompt").value="";
+      images=[]; drawShots();
+      for(const a of selected) if(a.url) URL.revokeObjectURL(a.url);
+      attachments=attachments.filter(a=>!selected.includes(a)); drawAttachments();
+    }
+  } catch(e){ $("msg").textContent=e.message || "تعذّر إرسال الطلب."; }
+  finally { submitting=false; $("go").disabled=false; }
+};
+$("check").onclick = () => run({kind:"check"});
+$("dlgX").onclick = () => $("dlg").close();
+function show(title, text){ $("dlgT").textContent = title; $("dlgB").innerHTML = md(text); $("dlg").showModal(); $("dlg").scrollTop = 0; }
+
+const color = a => a==="debate"||a==="auto"||a==="all" ? "var(--auto)" : (AG[a]?.c || "var(--muted)");
+const who = a => ({debate:"نقاش", auto:"تلقائي", all:"كل الوكلاء"})[a] || AG[a]?.name || a;
+const stat = s => ({running:"شغّال",done:"خلص",failed:"فشل",stopped:"اتوقف",stale:"مفيش تحديث"})[s] || s;
+const num = n => Number(n||0).toLocaleString("ar-EG");
+
+// Plan usage the agent itself last reported (Claude stream / Codex session file); 60%+ weekly = careful.
+function quotaLine(q){
+  if (!q || (q.week==null && q.five==null)) return "";
+  const pc = v => v==null ? "؟" : Math.round(v*100)+"%";
+  const hot = q.week!=null && q.week>=0.6;
+  const age = q.age_min<60 ? `من ${q.age_min} دقيقة` : `من ${Math.round(q.age_min/60)} ساعة`;
+  return `<div class="role"><span class="${hot?'bad':''}">الأسبوع <strong>${pc(q.week)}</strong></span> · 5 ساعات <strong>${pc(q.five)}</strong> · <span>${age}</span></div>`;
+}
+function acctCard(a){
+  const st = !a.enabled ? ["off","متوقف"] : a.limited_until ? ["limit","وصل للحد لحد "+a.limited_until.slice(5).replace("T"," ")] : a.installed===false ? ["off","مش متثبّت"] : a.signed_in===false ? ["failed","محتاج تسجيل دخول"] : a.signed_in==null ? ["ready","جاهز · لسه ما اتجربش"] : ["ready","جاهز"];
+  return `<div class="acct ${a.ready?'':'off'}" style="--c:${esc(a.color)}">
+    <div class="hd"><b>${esc(a.name||a.agent)}</b><span class="chip ${st[0]}">${st[1]}</span></div>
+    <div class="role">${esc(a.label)} · <span dir="ltr">${esc(a.id)}</span></div>
+    ${quotaLine(a.quota)}
+    <div class="stats"><span>طلبات النهارده <strong>${num(a.calls)}</strong></span><span>توكنز <strong>${num(a.tokens)}</strong></span>
+      ${a.fails?`<span class="bad">فشل <strong>${num(a.fails)}</strong></span>`:""}
+      <button class="mini" data-tog="${esc(a.id)}" data-en="${a.enabled}">${a.enabled?"إيقاف":"تشغيل"}</button></div></div>`;
+}
+const addCard = `<div class="acct add" style="--c:var(--line)"><b>إضافة حساب تاني</b>
+  <div class="hint">الحسابات الموجودة على الجهاز بتتضاف لوحدها. ده لحساب إضافي.</div>
+  <select id="newag"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
+  <input id="newid" placeholder="اسم قصير بالإنجليزي (مثلاً codex-2)" dir="ltr">
+  <input id="newlabel" placeholder="الوصف (اختياري)">
+  <button class="ghost" id="newgo">إضافة</button></div>`;
+$("find").onclick = async () => {
+  $("find").disabled = true; $("msg").textContent = "بدوّر على الوكلاء والحسابات…";
+  const r = await post("/api/discover", {});
+  $("find").disabled = false;
+  if (r.error){ $("msg").textContent = r.error; return; }
+  await loadAgents(); drawForm(); drawPick(); await refresh();
+  const word = s => s===true ? "مسجّل دخول" : s===false ? "مش مسجّل دخول" : "لسه ما اتجربش";
+  show("نتيجة البحث", r.found.map(f => `- ${f.name} (${f.id}): ${f.installed ? word(f.signed_in) : "مش متثبّت"}${f.added ? " · **اتضاف**" : ""}`).join("\n"));
+  $("msg").textContent = "";
+};
+$("phone").onclick = async () => {
+  const s = await (await fetch("/api/phone")).json();
+  if (!s.local) return show("ربط الموبايل", "العنوان: " + s.address);
+  if (!s.connected && !confirm("اللوحة هتتفتح لأجهزتك على Tailscale بس، وبنفس حسابك. نكمّل؟")) return;
+  if (s.connected && confirm("الموبايل متوصل على " + s.address + "\nتقفل الوصول من الموبايل؟")) {
+    const off = await post("/api/phone", {on:false});
+    return show("ربط الموبايل", off.error || "الوصول من الموبايل اتقفل.");
+  }
+  const r = s.connected ? s : await post("/api/phone", {on:true});
+  show("ربط الموبايل", r.error || "افتح التطبيق على الموبايل (وTailscale شغّال بنفس الحساب) واكتب العنوان ده في الإعدادات:\n\n`" + r.address + "`");
+};
+
+async function refresh(){
+  let s;
+  try {
+    const response = await fetch("/api/state");
+    if (!response.ok) throw Error(response.status);
+    s = await response.json();
+  } catch (failure) {
+    if (!jobsCache.length) $("jobs").textContent = "تعذّر تحميل الطلبات. بنحاول تاني…";
+    return;
+  }
+  const keep = document.activeElement && document.activeElement.closest && document.activeElement.closest(".add");
+  if (!keep){
+    $("accts").innerHTML = s.accounts.map(acctCard).join("") + addCard;
+    $("accts").querySelectorAll("[data-tog]").forEach(b => b.onclick = async () => {
+      await post("/api/accounts",{act: b.dataset.en==="true" ? "disable":"enable", id:b.dataset.tog}); refresh(); });
+    $("newgo").onclick = async () => {
+      const r = await post("/api/accounts",{act:"add", agent:$("newag").value, id:$("newid").value, label:$("newlabel").value});
+      show("تسجيل الدخول للحساب الجديد", r.error || r.text); refresh(); };
+  }
+  // A job that was running and is now finished: open it and say so.
+  for (const j of s.jobs){
+    if (seen[j.id]==="running" && j.status!=="running"){ opened[j.id]=true; fresh[j.id]=true;
+      $("msg").textContent = j.status==="done" ? "وصل الرد ✓" : stat(j.status); }
+    seen[j.id] = j.status; }
+  jobsCache = await Promise.all(s.jobs.map(async j => {
+    if (!j.more) return j;
+    if (j.status==="running" && steps[j.id]) {
+      try {
+        const response = await fetch("/api/job?id="+encodeURIComponent(j.id));
+        if (response.ok) j.output = (await response.json()).output || j.output;
+      } catch { /* keep the state preview until the next poll */ }
+    } else if (j.status!=="running" && j.kind!=="external" && fullCache[j.id]) {
+      j.output = fullCache[j.id];
+    }
+    return j;
+  }));
+  anyRunning = s.jobs.some(j => j.status==="running");
+  drawJobs(); drawRoom(); drawBadges();
+  $("debates").innerHTML = s.debates.length ? s.debates.map(d => `<a data-n="${esc(d.name)}" dir="auto">${esc(d.title)}<small>${esc(d.when)}</small></a>`).join("") : `<div class="hint">مفيش نقاشات لسه.</div>`;
+  $("debates").querySelectorAll("a").forEach(a => a.onclick = async () => {
+    const r = await (await fetch("/api/debate?name="+encodeURIComponent(a.dataset.n))).json(); show(a.textContent, r.text); });
+}
+
+// team.py prints one `@@ev {a,t,x}` line per agent event; anything else is the final answer.
+function parseOut(out){
+  const ev = [], rest = [];
+  for (const l of String(out||"").split("\n")){
+    if (l.startsWith("@@ev ")){ try { ev.push(JSON.parse(l.slice(5))); continue; } catch(e){} }
+    if (l.startsWith("-> ")){ ev.push({a:"team", t:"step", x:l.slice(3)}); continue; }
+    rest.push(l);
+  }
+  return {ev, body: rest.join("\n").trim()};
+}
+// Small, safe Markdown for agent messages: text is escaped first, then **bold**,
+// `code`, [label](link) → label, headings, bullet lines and pipe tables.
+function md(src){
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+  const out = [], lines = String(src||"").split("\n");
+  for (let i = 0; i < lines.length; i++){
+    const l = lines[i];
+    if (/^\s*\|.*\|\s*$/.test(l)){
+      const rows = []; while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]); i--;
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const body = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r));
+      out.push(`<table>${body.map((r,k) => `<tr>${cells(r).map(c => k ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join("")}</tr>`).join("")}</table>`);
+    } else if (/^#{1,4}\s/.test(l)) out.push(`<div class="h">${inline(l.replace(/^#+\s*/, ""))}</div>`);
+    else if (/^\s*[-*•]\s+/.test(l)) out.push(`<div class="li">• ${inline(l.replace(/^\s*[-*•]\s+/, ""))}</div>`);
+    else if (/^```/.test(l)) continue;
+    else out.push(l.trim() ? `<div>${inline(l)}</div>` : `<div class="gap"></div>`);
+  }
+  return out.join("");
+}
+const agName = a =>a==="team" ? "المنسّق" : (AG[a]?.name || a);
+function evHtml(e){
+  const c = color(e.a==="team" ? "auto" : e.a);
+  if (e.t==="step") return `<div class="ev step">▶ ${esc(e.x)}</div>`;
+  if (e.t==="say") return `<div class="ev say md" style="--c:${c}" dir="auto"><b class="who">${agName(e.a)}</b>${md(e.x)}</div>`;
+  if (e.t==="think") return `<div class="ev think" dir="auto">💭 ${agName(e.a)} بيفكّر${e.x && e.x!=="…" ? ": "+esc(e.x.slice(0,400)) : "…"}</div>`;
+  if (e.t==="tool") return `<div class="ev tool" style="--c:${c}"><span class="who">${agName(e.a)} ›</span> ${esc(e.x)}</div>`;
+  if (e.t==="out") return `<div class="ev out" title="اضغط للتكبير">↳ ${esc(e.x)}</div>`;
+  if (e.t==="start") return `<div class="ev sys">▷ ${agName(e.a)} بدأ · <span dir="ltr">${esc(e.x)}</span></div>`;
+  if (e.t==="end") return `<div class="ev sys">■ ${agName(e.a)} خلص · <span dir="ltr">${esc(e.x)}</span></div>`;
+  return `<div class="ev">${esc(e.x)}</div>`;
+}
+let lastSig = "";
+function drawJobs(){
+  const filter = $("requestStatus").value;
+  const visibleJobs = filter ? jobsCache.filter(job => job.status === filter) : jobsCache;
+  const sig = filter + JSON.stringify(visibleJobs.map(j => [j.id, j.status, j.output.length, opened[j.id], steps[j.id], fresh[j.id]]))
+            + (anyRunning ? Math.floor(Date.now()/1000) : "");
+  if (sig === lastSig) return;  // nothing new: keep the reader's scroll and selection
+  lastSig = sig;
+  const box = $("jobs"), keepTop = box.scrollTop, tlScroll = {};
+  box.querySelectorAll(".tl").forEach(t => tlScroll[t.dataset.id] = {top:t.scrollTop, atEnd: t.scrollHeight - t.scrollTop - t.clientHeight < 40});
+  // Collapsed by default (owner, 2026-11-19: the page got long): request, who did it,
+  // a two-line preview of the reply; «الرد» opens the reply, «الخطوات» the timeline.
+  // A running job shows only its last few lines; a reply that just landed opens itself.
+  box.innerHTML = visibleJobs.length ? visibleJobs.map(j => {
+    const {ev, body} = parseOut(j.output);
+    const running = j.status==="running";
+    const lastSay = [...ev].reverse().find(e => e.t==="say");
+    const reply = (body || lastSay?.x || "").trim();
+    const route = ev.filter(e => e.t==="start" && e.a!=="team").map(e => agName(e.a));
+    const workers = [...new Set(route)].join(" · ");
+    const nSteps = ev.filter(e => e.t==="tool").length;
+    const elapsed = Math.max(0, Math.round(Date.now()/1000 - j.started));
+    const showSteps = steps[j.id] ?? false, showReply = opened[j.id] ?? !!fresh[j.id];
+    const tlEv = running && !showSteps ? ev.slice(-5) : ev;
+    const tl = (running || showSteps) && ev.length
+      ? `<div class="tl" data-id="${esc(j.id)}">${running && !showSteps && ev.length>5 ? `<div class="hint">… ${num(ev.length-5)} سطر قبل كده</div>` : ""}${tlEv.map(evHtml).join("")}</div>` : "";
+    const rep = running ? "" : !reply ? `<div class="hint">مفيش رد.</div>`
+      : showReply ? `<div class="final"><div class="md final-b" dir="auto">${md(reply)}</div></div>`
+      : `<div class="preview" dir="auto" data-rep="${esc(j.id)}">${esc(reply.replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[#*`|>-]+/g," ").replace(/\s+/g," ").slice(0,220))}</div>`;
+    const acts = running
+      ? `<div class="acts"><div class="think"><i></i><i></i><i></i> بيشتغل… ${mmss(elapsed)}</div>
+         ${j.read_only ? "" : `<button class="mini" data-stop="${esc(j.id)}">إيقاف المهمة</button>`}
+         <button class="mini" data-steps="${esc(j.id)}">${showSteps?"آخر الخطوات بس":"كل الخطوات"}</button></div>`
+      : `<div class="acts">${reply?`<button class="mini" data-rep="${esc(j.id)}">${showReply?"إخفاء الرد":"الرد"}</button>`:""}
+         ${ev.length?`<button class="mini" data-steps="${esc(j.id)}">${showSteps?"إخفاء الخطوات":`الخطوات${nSteps?` (${num(nSteps)})`:""}`}</button>`:""}
+         ${(j.output||j.more)?`<button class="mini" data-full="${esc(j.id)}">فتح كامل</button>`:""}</div>`;
+    return `<article id="request-${esc(j.id)}" class="job ${fresh[j.id]?'fresh':''} ${j.id===focusedJob?'highlight':''}" style="--c:${color(j.agent)}">
+      <div class="top"><span>${who(j.agent)}${j.kind==="external"?" · من خارج اللوحة":""}${workers && workers!==who(j.agent)?` ← ${esc(workers)}`:""} · ${new Date(j.started*1000).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}${j.secs?` · ${num(j.secs)} ث`:""}</span><span class="chip ${j.status}">${stat(j.status)}</span></div>
+      <div class="q clamp" dir="auto" data-title="${esc(j.title)}">${esc(j.title.split(/\r?\n/, 1)[0].replace(/^#+\s*/, ""))}</div><div class="a">${tl}${rep}${acts}</div></article>`;
+  }).join("") : `<div class="hint">${filter ? "مفيش طلبات بالحالة دي." : "لسه مفيش طلبات."}</div>`;
+  box.scrollTop = keepTop;
+  box.querySelectorAll(".tl").forEach(t => { const s = tlScroll[t.dataset.id];
+    t.scrollTop = !s || s.atEnd ? t.scrollHeight : s.top; });  // follow the newest line unless the reader scrolled up
+  box.querySelectorAll(".ev.out").forEach(o => o.onclick = () => o.classList.toggle("big"));
+  const loadFull = async j => {
+    if (!j.more) return;
+    const dynamic = j.status==="running" || j.kind==="external";
+    j.output = (!dynamic && fullCache[j.id]) || (await (await fetch("/api/job?id="+encodeURIComponent(j.id))).json()).output || "";
+    if (!dynamic) fullCache[j.id] = j.output;
+  };
+  box.querySelectorAll("[data-rep]").forEach(b => b.onclick = async () => {
+    const j = jobsCache.find(x => x.id===b.dataset.rep);
+    opened[j.id] = !(opened[j.id] ?? !!fresh[j.id]); fresh[j.id] = false; await loadFull(j); drawJobs(); });
+  box.querySelectorAll("[data-stop]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const result = await post("/api/stop", {id:b.dataset.stop});
+    if (result.error) { b.disabled = false; alert(result.error); }
+  });
+  box.querySelectorAll("[data-steps]").forEach(b => b.onclick = async () => {
+    const j = jobsCache.find(x => x.id===b.dataset.steps);
+    steps[j.id] = !(steps[j.id] ?? false); await loadFull(j); drawJobs(); });
+  box.querySelectorAll(".q.clamp").forEach(q => q.onclick = () => {
+    const compact = q.classList.toggle("clamp");
+    q.textContent = compact ? q.dataset.title.split(/\r?\n/, 1)[0].replace(/^#+\s*/, "") : q.dataset.title;
+  });
+  box.querySelectorAll("[data-full]").forEach(b => b.onclick = async () => {
+    const j = jobsCache.find(x => x.id===b.dataset.full); fresh[j.id] = false;
+    await loadFull(j);
+    const out = j.output;
+    const {ev, body} = parseOut(out);
+    show(j.title.slice(0,80), ev.map(e => (e.t==="say" ? `\n[${agName(e.a)}]\n${e.x}\n` : e.t==="step" ? `▶ ${e.x}` : e.t==="tool" ? `  🔧 ${agName(e.a)}: ${e.x}` : e.t==="out" ? `     ↳ ${e.x.slice(0,300)}` : `  💭 ${e.x.slice(0,300)}`)).join("\n") + (body ? "\n\n— الرد النهائي —\n" + body : "")); });
+  const target = focusedJob && $("request-" + focusedJob);
+  if (target && !focusedScrolled) { focusedScrolled = true; target.scrollIntoView({block:"nearest"}); }
+}
+// ---------- control room: one live pane per agent, show 1, 2 or 3 of them
+let view = lsGet("view")==="room" ? "room" : "chat";
+let shown = [];
+let soloFrom = null, lastRoomSig = "";
+const clock = t => t ? new Date(t*1000).toLocaleTimeString("en-GB") : "";
+const mmss = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+function setView(v){
+  view = v; lsSet("view", v);
+  document.body.classList.toggle("v-room", v==="room");
+  $("room").hidden = v!=="room";
+  $("viewSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v===v));
+  lastRoomSig = ""; drawPick(); drawRoom();
+}
+function setShown(list){ shown = list; lsSet("panes", list.join(",")); lastRoomSig = ""; drawPick(); drawRoom(); }
+function drawPick(){
+  $("pick").innerHTML = Object.keys(AG).map(a => `<button class="${shown.includes(a)?'on':''}" data-a="${a}" style="--c:${AG[a].c}"><i></i>${AG[a].name}</button>`).join("")
+    + `<button class="${shown.length===Object.keys(AG).length?'on':''}" data-a="all">الكل</button>`;
+  $("pick").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const a = b.dataset.a; soloFrom = null;
+    if (a==="all") return setShown(Object.keys(AG));
+    const next = shown.includes(a) ? shown.filter(x => x!==a) : Object.keys(AG).filter(x => shown.includes(x) || x===a);
+    if (next.length) setShown(next);
+  });
+}
+// Per agent: its events grouped by request (last 3), whether it is working now, and the orchestrator's latest step.
+function agentFeeds(){
+  const feeds = {}, state = {}; let ticker = "";
+  Object.keys(AG).forEach(a => feeds[a] = []);
+  for (const j of [...jobsCache].reverse()){
+    const title = j.kind==="external" ? j.title+" · من خارج اللوحة" : j.title;
+    if (j.kind==="external" && j.status==="running"){
+      state.codex = {live:true, since:j.started, meta:"من خارج اللوحة", title};
+    }
+    for (const e of parseOut(j.output).ev){
+      if (e.a==="team"){ if (j.status==="running") ticker = "المنسّق: " + e.x; continue; }
+      const f = feeds[e.a]; if (!f) continue;
+      if (!f.length || f[f.length-1].id!==j.id) f.push({id:j.id, title, ev:[]});
+      f[f.length-1].ev.push(e);
+      if (e.t==="start") state[e.a] = {live: j.status==="running", since: e.at, meta: e.x, title: j.title};
+      if (e.t==="end" && state[e.a]) state[e.a] = {...state[e.a], live:false, last:e.x};
+    }
+  }
+  for (const a in feeds) feeds[a] = feeds[a].slice(-3);
+  return {feeds, state, ticker};
+}
+function paneHtml(a, groups, st){
+  const live = !!st?.live, el = live && st.since ? Math.max(0, Math.round(Date.now()/1000 - st.since)) : 0;
+  const [res, took] = (st?.last || "").split(" · ");
+  const status = live ? `شغّال ${mmss(el)}`
+    : st?.last ? (res==="ok" ? `فاضي · آخر مهمة خلصت في ${num(parseInt(took))} ث` : res==="limit" ? "وصل لحد الاشتراك" : "فاضي · آخر مهمة فشلت")
+    : "فاضي";
+  const body = groups.length ? groups.map(g => `<div class="sep"><span>${esc(g.title)}</span></div>`
+      + g.ev.map(e => `<div class="ln"><span class="tm">${clock(e.at)}</span>${evHtml(e)}</div>`).join("")).join("")
+      + (live ? `<div class="think" style="--c:${AG[a].c}"><i></i><i></i><i></i> ${AG[a].name} بيشتغل…</div>` : "")
+    : `<div class="idle">${AG[a].name} فاضي.<br>أول ما ياخد مهمة، هتشوف هنا كل اللي بيقوله وبيعمله.</div>`;
+  return `<div class="pane ${live?'live':''}" style="--c:${AG[a].c}">
+    <div class="ph"><span class="dot"></span><div class="nm"><b>${AG[a].name}</b><span>${esc(st?.meta || AG[a].role)}</span></div>
+      <span class="st">${status}</span>
+      <button class="mini" data-solo="${a}">${shown.length===1 && soloFrom ? "رجوع" : "لوحده"}</button></div>
+    ${st?.title ? `<div class="jt" dir="auto">${esc(st.title)}</div>` : ""}
+    <div class="feed" data-a="${a}">${body}</div></div>`;
+}
+function drawRoom(){
+  if (view!=="room") return;
+  const {feeds, state, ticker} = agentFeeds();
+  const sig = JSON.stringify([shown, ticker, shown.map(a => [feeds[a].map(g => g.ev.length), state[a]])])
+            + (anyRunning ? Math.floor(Date.now()/1000) : "");
+  if (sig===lastRoomSig) return;
+  lastRoomSig = sig;
+  $("ticker").textContent = ticker;
+  const keep = {};
+  $("panes").querySelectorAll(".feed").forEach(f => keep[f.dataset.a] = {top:f.scrollTop, atEnd: f.scrollHeight - f.scrollTop - f.clientHeight < 40});
+  $("panes").style.setProperty("--n", shown.length);
+  $("panes").innerHTML = shown.map(a => paneHtml(a, feeds[a], state[a])).join("");
+  $("panes").querySelectorAll(".feed").forEach(f => { const k = keep[f.dataset.a]; f.scrollTop = !k || k.atEnd ? f.scrollHeight : k.top; });
+  $("panes").querySelectorAll(".ev.out").forEach(o => o.onclick = () => o.classList.toggle("big"));
+  $("panes").querySelectorAll("[data-solo]").forEach(b => b.onclick = () => {
+    if (shown.length===1 && soloFrom){ const back = soloFrom; soloFrom = null; setShown(back); }
+    else { soloFrom = shown.length>1 ? shown : null; setShown([b.dataset.solo]); }
+  });
+}
+$("viewSeg").querySelectorAll("button").forEach(b => b.onclick = () => setView(b.dataset.v));
+
+// ---------- phone: bottom bar, one screen at a time
+const isPhone = () => matchMedia("(max-width:760px)").matches;
+let tab = ["new","chat","room","accts"].includes(lsGet("tab")) ? lsGet("tab") : "new";
+function setTab(t){
+  tab = t; lsSet("tab", t); document.body.dataset.tab = t;
+  $("bnav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t===t));
+  if (isPhone()) setView(t==="room" ? "room" : "chat");
+  if (t==="chat") Object.keys(fresh).forEach(k => fresh[k] = false);
+  window.scrollTo(0, 0); drawBadges();
+}
+function drawBadges(){
+  const running = jobsCache.filter(j => j.status==="running").length;
+  const newReplies = tab==="chat" ? 0 : Object.values(fresh).filter(Boolean).length;
+  const c = $("bChat"); c.hidden = !(running || newReplies); c.textContent = running ? num(running) : "✓";
+  const live = Object.values(agentFeeds().state).filter(s => s.live).length;
+  const r = $("bRoom"); r.hidden = !live; r.textContent = num(live);
+}
+$("bnav").querySelectorAll("button").forEach(b => b.onclick = () => setTab(b.dataset.t));
+
+window.visualViewport?.addEventListener("resize", () => {
+  document.body.classList.toggle("keyboard-open", innerHeight - visualViewport.height > 130);
+});
+
+// Poll fast while an agent works (live timeline), slowly when idle.
+async function loop(){ await refresh(); setTimeout(loop, anyRunning ? 1500 : 4000); }
+(async () => {
+  try { await loadAgents(); } catch (e) { $("msg").textContent = "تعذّر تحميل الوكلاء."; }
+  shown = (lsGet("panes")||"").split(",").filter(a => AG[a]);
+  if (!shown.length) shown = Object.keys(AG).slice(0, 3);
+  drawTabs(); drawForm(); setView(view);
+  setTab(route.get("view") === "requests" ? "chat" : tab);
+  if (route.get("view") === "requests") setView("chat");
+  loop();
+})();
+if ("serviceWorker" in navigator) {
+  const worker = navigator.serviceWorker.register("/sw.js");
+  const button = $("enablePush");
+  async function enablePush(requestPermission) {
+    if (requestPermission && await Notification.requestPermission() !== "granted") {
+      $("pushMessage").textContent = "اسمح بإشعارات الموقع من إعدادات المتصفح.";
+      return;
+    }
+    const registration = await navigator.serviceWorker.ready;
+    let sub = await registration.pushManager.getSubscription();
+    const {key} = await (await fetch("/api/push/key")).json();
+    const bytes = Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
+    if (sub) {
+      const old = new Uint8Array(sub.options.applicationServerKey);
+      if (old.length !== bytes.length || !old.every((v,i) => v === bytes[i])) {
+        await sub.unsubscribe();
+        sub = null;
+      }
+    }
+    if (!sub) {
+      sub = await registration.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:bytes});
+    }
+    const result = await post("/api/push/subscribe",sub.toJSON());
+    if (!result.ok) throw new Error(result.error || "تعذّر تسجيل الجهاز.");
+    button.hidden = true;
+    if (requestPermission || location.hash === "#enablePush") $("pushMessage").textContent = "إشعارات المهام مفعّلة.";
+  }
+  if ("PushManager" in window && "Notification" in window) {
+    worker.then(() => {
+      button.hidden = false;
+      button.onclick = () => enablePush(true).catch(e => $("pushMessage").textContent = e.message);
+      if (Notification.permission === "granted") enablePush(false).catch(e => $("pushMessage").textContent = e.message);
+    }).catch(() => $("pushMessage").textContent = "تعذّر تشغيل خدمة الإشعارات.");
+  } else if (location.hash === "#enablePush") {
+    $("pushMessage").textContent = "افتح هذه الصفحة في Chrome لتفعيل الإشعارات.";
+  }
+}
+</script>
+</body>
+</html>

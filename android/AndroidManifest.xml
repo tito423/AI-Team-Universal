@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.privatehub.mobile"
+    android:versionCode="7" android:versionName="2.0.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+    </queries>
+    <application android:name=".HubApplication" android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:supportsRtl="true" android:label="@string/app_name" android:icon="@drawable/hub_icon" android:theme="@style/HubTheme">
+        <activity android:name=".HomeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".TeamActivity" android:exported="false" android:launchMode="singleTop" />
+        <activity android:name=".ComposeActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"
+            android:label="@string/compose_shortcut">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <service android:name=".TeamUpdateService" android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="true" />
+        <receiver android:name=".TeamWidget" android:exported="false" android:label="@string/team_title">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/team_widget" />
+        </receiver>
+        <activity android:name=".PortalActivity$Team" android:process=":team" android:exported="false" android:launchMode="singleTop" />
+        <provider android:name=".CameraPhotoProvider" android:authorities="io.privatehub.mobile.camera"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

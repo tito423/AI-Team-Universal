@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+team/out/
+team/accounts.json
+team/accounts.*.tmp
+workspace/
+windows/build/
+windows/dist/
+android/build/
+android/dist/
+android/.signing/
+*.pem
+*.p12
+*.dpapi
+*.env
+graphify-out/
+*.local

@@ -1,0 +1,26 @@
+<resources>
+    <color name="hub_bg">#F2F6F1</color>
+    <color name="hub_surface">#FFFFFF</color>
+    <color name="hub_border">#CEDACF</color>
+    <color name="hub_text">#1C2920</color>
+    <color name="hub_muted">#4C6152</color>
+    <color name="hub_accent">#28643B</color>
+    <color name="hub_error">#993F28</color>
+    <color name="hub_bar">#F9FCF8</color>
+    <color name="hub_status">#E3EEE1</color>
+    <color name="hub_active">#E0EEDB</color>
+    <color name="hub_secondary">#E7EFE6</color>
+    <color name="hub_btn_text">#FFFFFF</color>
+    <color name="hub_team">#5E4087</color>
+    <color name="hub_team_badge">#EEE5F7</color>
+    <color name="hub_ollama_badge">#E0EEDB</color>
+    <color name="hub_hero_start">#D9EDD4</color>
+    <color name="hub_hero_mid">#E5EFE1</color>
+    <color name="hub_hero_end">#F7FAF2</color>
+    <color name="hub_hero_border">#B8CFB5</color>
+    <color name="hub_art_start">#739C67</color>
+    <color name="hub_art_end">#555E4087</color>
+    <color name="hub_ripple">#22000000</color>
+    <color name="hub_lab">#075969</color>
+    <color name="hub_lab_badge">#D5EDF0</color>
+</resources>

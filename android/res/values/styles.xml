@@ -1,0 +1,25 @@
+<resources>
+    <style name="HubTheme" parent="@style/HubThemeLight" />
+    <style name="HubThemeLight" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/hub_accent</item>
+        <item name="android:windowBackground">@color/hub_bg</item>
+        <item name="android:statusBarColor">@color/hub_bg</item>
+        <item name="android:navigationBarColor">@color/hub_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="HubThemeDark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/hub_accent</item>
+        <item name="android:windowBackground">@color/hub_bg</item>
+        <item name="android:statusBarColor">@color/hub_bg</item>
+        <item name="android:navigationBarColor">@color/hub_bar</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

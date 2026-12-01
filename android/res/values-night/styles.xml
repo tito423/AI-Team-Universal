@@ -1,0 +1,3 @@
+<resources>
+    <style name="HubTheme" parent="@style/HubThemeDark" />
+</resources>

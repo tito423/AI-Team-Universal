@@ -1,0 +1,10 @@
+{
+  "accounts": [],
+  "custom": [],
+  "coordinators": ["claude", "codex", "antigravity", "gemini", "ollama"],
+  "reviewers": ["claude", "codex", "antigravity", "gemini", "ollama"],
+  "tiers": {},
+  "max_parallel": 3,
+  "max_tasks": 6,
+  "limited_cooldown_minutes": 60
+}
