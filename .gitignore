@@ -13,5 +13,8 @@ android/.signing/
 *.p12
 *.dpapi
 *.env
-graphify-out/
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/.needs_update
+graphify-out/cost.json
 *.local
