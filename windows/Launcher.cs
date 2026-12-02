@@ -5,6 +5,7 @@
 using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Reflection;
@@ -30,6 +31,7 @@ static class Launcher
     [StructLayout(LayoutKind.Sequential)] struct IO { public ulong a, b, c, d, e, f; }
     [StructLayout(LayoutKind.Sequential)] struct EXTENDED { public BASIC Basic; public IO Io; public UIntPtr p, j, pp, pj; }
 
+    const string SupportUrl = "https://paypal.me/Tito320";
     static string root, url, log;
     static Process server;
     static readonly object logLock = new object();
@@ -46,7 +48,20 @@ static class Launcher
         } catch { return false; }
     }
 
-    static void Open() { try { Process.Start(url); } catch (Exception e) { Note(e.Message); } }
+    static void Open(string destination) {
+        try { Process.Start(new ProcessStartInfo(destination) { UseShellExecute = true }); }
+        catch (Exception e) { Note(e.Message); }
+    }
+
+    static ContextMenuStrip CreateTrayMenu() {
+        var menu = new ContextMenuStrip();
+        menu.Items.Add("Open AI Team", null, (s, e) => Open(url));
+        string supportLabel = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"
+            ? "دعم التطبيق" : "Support the app";
+        menu.Items.Add(supportLabel, null, (s, e) => Open(SupportUrl));
+        menu.Items.Add("Exit", null, (s, e) => Application.Exit());
+        return menu;
+    }
 
     [STAThread]
     static int Main(string[] args) {
@@ -59,7 +74,7 @@ static class Launcher
         log = Path.Combine(team, @"out\dashboard.log");
         bool first;
         using (new Mutex(true, "AI-Team-Launcher-" + port, out first)) {
-            if (!first || Alive()) { if (!quiet) Open(); return 0; }
+            if (!first || Alive()) { if (!quiet) Open(url); return 0; }
             if (!File.Exists(python) || !File.Exists(Path.Combine(team, "app.py"))) {
                 MessageBox.Show("Extract the whole ZIP first, then run AI Team.exe.", "AI Team"); return 2;
             }
@@ -89,15 +104,13 @@ static class Launcher
                 if (!quiet) MessageBox.Show("The dashboard did not start. See team/out/dashboard.log", "AI Team");
                 return 1;
             }
-            if (!quiet) Open();
+            if (!quiet) Open(url);
             Application.EnableVisualStyles();
-            var menu = new ContextMenuStrip();
-            menu.Items.Add("Open AI Team", null, (s, e) => Open());
-            menu.Items.Add("Exit", null, (s, e) => Application.Exit());
+            var menu = CreateTrayMenu();
             var tray = new NotifyIcon {
                 Icon = Icon.ExtractAssociatedIcon(Assembly.GetEntryAssembly().Location),
                 Text = "AI Team", ContextMenuStrip = menu, Visible = true };
-            tray.DoubleClick += (s, e) => Open();
+            tray.DoubleClick += (s, e) => Open(url);
             server.EnableRaisingEvents = true;
             server.Exited += (s, e) => Application.Exit();
             if (!server.HasExited) Application.Run();

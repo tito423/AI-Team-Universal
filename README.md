@@ -7,6 +7,8 @@ accounts by itself, and puts a coordinator on top: it splits a task, delegates t
 parts to different agents, runs independent parts at the same time, has another agent
 review the work, and merges one answer. An Android app follows it from the phone.
 
+Support the app / دعم التطبيق — [PayPal](https://paypal.me/Tito320).
+
 ## What it finds
 
 | Agent | Found by | Edits files | Tested here |

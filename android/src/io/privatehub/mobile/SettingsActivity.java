@@ -1,8 +1,12 @@
 package io.privatehub.mobile;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -15,6 +19,8 @@ import java.io.IOException;
 import static io.privatehub.mobile.Style.dp;
 
 public final class SettingsActivity extends HubActivity {
+    private static final String SUPPORT_URL = "https://paypal.me/Tito320";
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         LinearLayout screen = Style.vertical(this);
@@ -43,7 +49,7 @@ public final class SettingsActivity extends HubActivity {
         Style.space(content, 18);
         addLanguageOptions(addSection(content, R.string.language));
         Style.space(content, 18);
-        android.widget.Button notifications = new android.widget.Button(this);
+        Button notifications = new Button(this);
         notifications.setText(R.string.enable_task_notifications);
         notifications.setOnClickListener(v -> {
             android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW,
@@ -55,6 +61,20 @@ public final class SettingsActivity extends HubActivity {
             }
         });
         content.addView(notifications);
+
+        Style.space(content, 8);
+        Button support = new Button(this);
+        support.setText(R.string.support_app);
+        support.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL))
+                    .addCategory(Intent.CATEGORY_BROWSABLE);
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException unavailable) {
+                Toast.makeText(this, R.string.browser_unavailable, Toast.LENGTH_SHORT).show();
+            }
+        });
+        content.addView(support);
     }
 
     private void addServer(LinearLayout content) {
